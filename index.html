@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game | Elegant Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="glass-card login-card">
+                <div class="logo">
+                    <span class="snake-icon">🐍</span>
+                    <h1>Snake Game</h1>
+                    <p class="tagline">Elegant Edition</p>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Enter your name" required minlength="2" maxlength="15">
+                        <span class="input-icon">👤</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Start Playing</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Your scores will be saved locally</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+        <div id="game-page" class="page">
+            <header class="game-header">
+                <div class="user-info">
+                    <span class="avatar">🎮</span>
+                    <span id="player-name">Player</span>
+                </div>
+                <div class="score-display">
+                    <div class="score-item">
+                        <span class="score-label">Score</span>
+                        <span id="current-score" class="score-value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Best</span>
+                        <span id="high-score" class="score-value">0</span>
+                    </div>
+                </div>
+                <button id="history-btn" class="btn btn-icon" title="View History">
+                    📊
+                </button>
+            </header>
+
+            <main class="game-arena">
+                <div class="game-wrapper">
+                    <canvas id="game-canvas"></canvas>
+                    
+                    <!-- Game Overlay -->
+                    <div id="game-overlay" class="game-overlay">
+                        <div class="overlay-content">
+                            <h2 id="overlay-title">Ready to Play?</h2>
+                            <p id="overlay-message">Use arrow keys or swipe to control</p>
+                            <button id="start-btn" class="btn btn-primary btn-large">
+                                <span>Start Game</span>
+                                <span class="btn-glow"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="mobile-controls">
+                    <button class="control-btn" data-dir="up">↑</button>
+                    <div class="control-row">
+                        <button class="control-btn" data-dir="left">←</button>
+                        <button class="control-btn" data-dir="down">↓</button>
+                        <button class="control-btn" data-dir="right">→</button>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="game-footer">
+                <button id="logout-btn" class="btn btn-ghost">
+                    🚪 Logout
+                </button>
+            </footer>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page">
+            <header class="page-header">
+                <button id="back-btn" class="btn btn-icon">←</button>
+                <h2>Game History</h2>
+                <div class="spacer"></div>
+            </header>
+
+            <div class="history-container">
+                <div class="stats-summary glass-card">
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-games">0</span>
+                        <span class="stat-label">Games Played</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="best-score">0</span>
+                        <span class="stat-label">Best Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="avg-score">0</span>
+                        <span class="stat-label">Average</span>
+                    </div>
+                </div>
+
+                <div class="history-list glass-card">
+                    <h3>Recent Games</h3>
+                    <div id="history-entries" class="entries">
+                        <!-- History entries will be populated here -->
+                    </div>
+                    <div id="no-history" class="no-data">
+                        <span>🎮</span>
+                        <p>No games played yet!</p>
+                    </div>
+                </div>
+
+                <button id="clear-history" class="btn btn-danger">
+                    🗑️ Clear History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
